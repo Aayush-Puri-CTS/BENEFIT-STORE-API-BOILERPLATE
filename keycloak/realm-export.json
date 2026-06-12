@@ -1,0 +1,64 @@
+{
+  "realm": "nuera-enrollment",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "MEMBER" },
+      { "name": "AGENT" },
+      { "name": "ADMIN" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "nuera-enrollment-api",
+      "name": "Nuera Enrollment API",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "change-me-in-production",
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "nuera-enrollment-web",
+      "name": "Nuera Enrollment Web",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"]
+    }
+  ],
+  "users": [
+    {
+      "username": "member@nuera.local",
+      "enabled": true,
+      "email": "member@nuera.local",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["MEMBER"]
+    },
+    {
+      "username": "agent@nuera.local",
+      "enabled": true,
+      "email": "agent@nuera.local",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["AGENT"]
+    },
+    {
+      "username": "admin@nuera.local",
+      "enabled": true,
+      "email": "admin@nuera.local",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Test1234!", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}
