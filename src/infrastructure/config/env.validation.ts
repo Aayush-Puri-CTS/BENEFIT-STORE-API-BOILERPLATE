@@ -22,6 +22,7 @@ const envSchema = z.object({
   ENROLLMENT_TTL_HOURS: z.coerce.number().default(72),
   SESSION_TOKEN_SECRET: z.string().min(32),
 
+  ALLOWED_ORIGINS: z.string().default("http://localhost:5173"),
   ENABLE_SWAGGER: z.coerce.boolean().default(true),
   ENABLE_GUEST_FLOW: z.coerce.boolean().default(true),
 

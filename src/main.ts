@@ -15,7 +15,10 @@ async function bootstrap(): Promise<void> {
 
   await app.register(helmet);
   await app.register(cors, {
-    origin: (process.env.ALLOWED_ORIGINS ?? "http://localhost:5173").split(",")
+    origin: (process.env.ALLOWED_ORIGINS ?? "http://localhost:5173").split(","),
+    credentials: true,
+    methods: ["GET", "POST", "PATCH"],
+    allowedHeaders: ["Authorization", "Content-Type"]
   });
 
   app.setGlobalPrefix("api");
